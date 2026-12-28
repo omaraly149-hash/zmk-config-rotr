@@ -15,26 +15,34 @@
 		compatible = "zmk,keymap";
 
 		default_layer {
-			//PREV | PLAY/PAUSE | NEXT
-			bindings = <&kp C_MUTE &lt 4 F13 &kp C_PP>;
-			sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
-		};
-		one {
-			//PREV | PLAY/PAUSE | NEXT
+			// PREV | PLAY/PAUSE (hold for shift) | NEXT
 			bindings = <&kp C_PREV &lt 4 C_PP &kp C_NEXT>;
 			sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+			ledoverride;
+			r = <140>;
+			g = <0>;
+			b = <255>;
+		};
+		one {
+			// Lightroom CC direct backup layer: REJECT | PICK | 5 STARS
+			bindings = <&kp X &lt 4 Z &kp N5>;
+			sensor-bindings = <&inc_dec_kp RIGHT LEFT>;
+			ledoverride;
+			r = <190>;
+			g = <40>;
+			b = <255>;
 		};
 		two {
-			//PREV | PLAY/PAUSE | NEXT
+			// LEFT | SPACE | RIGHT
 			bindings = <&kp LEFT &lt 4 SPACE &kp RIGHT>;
 			sensor-bindings = <&inc_dec_kp PG_UP PG_DN>;
 		};
 		three {
-			//PREV | PLAY/PAUSE | NEXT
+			// MUTE | F13 | PLAY/PAUSE
 			bindings = <&kp C_MUTE &lt 4 F13 &kp C_PP>;
 		};
 		shift {
-			//PREV | PLAY/PAUSE | NEXT
+			// BT CLR | TRANS | RGB TOG
 			bindings = <&bt BT_CLR &trans &rgb_ug RGB_TOG>;
 			sensor-bindings = <&def_lshft>;
 		};
